@@ -2,6 +2,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import processing.Procedure;
 import math.Nations;
+import java.io.IOExpection;
 public class Main
 {
   public static void main(String[] args)
@@ -10,11 +11,12 @@ public class Main
     {
       interactive();
     }
-    else if(args[0].equals("qwe"))
+    else if(args[0].equals("txt"))
     {
       if (args.length >=2 && !args[1].isEmpty())
       {
         Procedure.showMassive(Procedure.fileImport(), Integer.parseInt(args[1]));
+        System.out.printf("\nРезультат математической функции = %.2f",Nations.firstTask(Procedure.fileImport()));
       }
       else
       {
@@ -22,8 +24,27 @@ public class Main
         Scanner sc = new Scanner(System.in);
         int k = sc.nextInt();
         Procedure.showMassive(Procedure.fileImport(),k);
-      } 
+        System.out.printf("%n",Nations.firstTask(Procedure.fileImport()));
+      }
     }
+    else if(args[0].equalsIgnoreCase("--help"))
+    {
+      System.out.printf("Программа умеет работать с элементами командной строки"+
+                        "1 элеметом указывается кол-во элементов массива"+
+                        "2 элеметов указывается слово yes/no (без учета регистра)"+
+                        "которое отвечает за заполнение массива случайными значениями"+
+                        "3 элеметом указывается количесто символов, которое вы хотите увидеть"+
+                        "+Extra значения"+
+                        "если ввести qwe первым аргументом -> программа начнет считывать файл inputnumbers.txt"+
+                        "Можно добавить вторым аргументом после txt - чтобы сразу указать по сколько символов в строке отображать вывод"+
+                        "но если вызвать просто qwe -> программа запросит значение отображения"
+                         );
+    }
+  //  else if (args[0].equalsIgnoreCase("BIN"))
+    
+      
+      
+  
     else 
     {
       argsCom(args);
