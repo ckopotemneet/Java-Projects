@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import processing.Procedure;
 import math.Nations;
-import java.io.IOExpection;
+import java.io.IOException;
 public class Main
 {
   public static void main(String[] args)
@@ -40,9 +40,19 @@ public class Main
                         "но если вызвать просто qwe -> программа запросит значение отображения"
                          );
     }
-  //  else if (args[0].equalsIgnoreCase("BIN"))
-    
-      
+    else if (args[0].equalsIgnoreCase("BIN"))
+    {
+    try
+    {
+        ArrayList<Double> list = Procedure.outputBitFile();
+        Procedure.showMassive(list, 10);
+        System.out.printf("%nРезультат: %.2f%n", Nations.firstTask(list));
+    }
+    catch (IOException e)
+    {
+        System.out.println("Ошибка чтения бинарного файла: " + e.getMessage());
+    }
+    }      
       
   
     else 
