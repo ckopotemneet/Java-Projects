@@ -13,20 +13,31 @@ public class Main
     }
     else if(args[0].equals("txt"))
     {
-      if (args.length >=2 && !args[1].isEmpty())
+      try
       {
-        Procedure.showMassive(Procedure.fileImport(), Integer.parseInt(args[1]));
-        System.out.printf("\nРезультат математической функции = %.2f",Nations.firstTask(Procedure.fileImport()));
+        if (args.length >= 2 && !args[1].isEmpty())
+        {
+          Procedure.showMassive(Procedure.fileImport(), Integer.parseInt(args[1]));
+          System.out.printf("\nРезультат математической функции = %.2f",
+          Nations.firstTask(Procedure.fileImport()));
+        }
+        else
+        {
+          System.out.print("Сколько значений в строке вы хотите увидеть?");
+          Scanner sc = new Scanner(System.in);
+          int k = sc.nextInt();
+
+          Procedure.showMassive(Procedure.fileImport(), k);
+          System.out.printf("%n", Nations.firstTask(Procedure.fileImport()));
+        }
       }
-      else
+      catch (IOException e)
       {
-        System.out.print("Сколько значений в строке вы хотите увидеть?");
-        Scanner sc = new Scanner(System.in);
-        int k = sc.nextInt();
-        Procedure.showMassive(Procedure.fileImport(),k);
-        System.out.printf("%n",Nations.firstTask(Procedure.fileImport()));
+        System.out.println("Ошибка чтения: " + e.getMessage());
       }
     }
+    
+    
     else if(args[0].equalsIgnoreCase("--help"))
     {
       System.out.printf("Программа умеет работать с элементами командной строки"+
@@ -35,9 +46,10 @@ public class Main
                         "которое отвечает за заполнение массива случайными значениями"+
                         "3 элеметом указывается количесто символов, которое вы хотите увидеть"+
                         "+Extra значения"+
-                        "если ввести qwe первым аргументом -> программа начнет считывать файл inputnumbers.txt"+
+                        "если ввести txt первым аргументом -> программа начнет считывать файл inputnumbers.txt"+
                         "Можно добавить вторым аргументом после txt - чтобы сразу указать по сколько символов в строке отображать вывод"+
-                        "но если вызвать просто qwe -> программа запросит значение отображения"
+                        "но если вызвать просто txt -> программа запросит значение отображения"+
+                        "BIN - Чтенине бинарника"
                          );
     }
     else if (args[0].equalsIgnoreCase("BIN"))
@@ -82,7 +94,14 @@ public class Main
      k = sc.nextInt(); 
      Procedure.showMassive(list,k);
      System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list));
-     Procedure.fileExport(list);
+     try
+     {
+       Procedure.fileExport(list);
+     }
+     catch(IOException e)
+     {
+       System.out.printlf("Ошибка записи" +e.getMessage());
+     }
 	     try
        {
          Procedure.inputBitFile(list);

@@ -73,38 +73,24 @@ public class Procedure
 
 
   // Запись в файл
-  public static void fileExport(ArrayList<Double> list)
+  public static void fileExport(ArrayList<Double> list) throws IOException
   {
-    try
-    {
       FileWriter file = new FileWriter("processingFiles/numbers.txt");
       file.write(list.toString());
       file.close();
-    }
-    catch(IOException e)
-    {
-      System.out.print("Ошибка чтения файла");
-    }
   }
 
   
   // Запись из файла
-  public static ArrayList<Double> fileImport()
+  public static ArrayList<Double> fileImport() throws IOException
   {
-    ArrayList<Double> list = new ArrayList<>();
-    try
-    {
+    ArrayList<Double> list = new ArrayList<>()
       Scanner sc = new Scanner(new File("processingFiles/inputnumbers.txt"));
       while(sc.hasNextDouble())
       {
         list.add(sc.nextDouble());
       }
-    }
-    catch (IOException e)
-    {
-      System.out.print("Ошибка чтения файла");
-    }
-    return list;
+  sc.close()
   }
       //Метод записывает значения в бинарник
   public static void inputBitFile(ArrayList<Double> list) throws IOException
