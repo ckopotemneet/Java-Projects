@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 import java.io.FileWriter;
-import java.io.IOException;
 import java.io.*;
 
 public class Procedure
@@ -108,33 +107,32 @@ public class Procedure
     return list;
   }
       //Метод записывает значения в бинарник
-  public static void inputBitFile(ArrayList<Double> list) throws IOExpection
+  public static void inputBitFile(ArrayList<Double> list) throws IOException
   {
-    DataOutputStream out = new DataOutputStream(new FileOutputStream(new File("outputbinary.bin")));
-    for (int i = 0; i < list.size() ; i ++)
+    try (DataOutputStream out = new DataOutputStream(new FileOutputStream("outputbinary.bin")))
     {
-      out.writeDouble(list.get(i));
+      for (int i = 0; i < list.size(); i++)
+      {
+        out.writeDouble(list.get(i));
+      }
     }
-    out.close();
   }
 
   
     //Метод считывает значения из бинарного файла и врзвращет АЛист 
-  public static ArrayList<Double> outputBitFile() throws IOExpection
+  public static ArrayList<Double> outputBitFile() throws IOException
   {
     ArrayList<Double> list = new ArrayList<>();
-    try
+
+    try (DataInputStream in = new DataInputStream(new FileInputStream("outputbinary.bin")))
     {
-      DataInputStream in = new DataInputStream(new FileInputStream(new File("inputbinary.bin")));
-      while(true)
+      while (true)
       {
         list.add(in.readDouble());
       }
     }
-    catch(EOFException e)
+    catch (EOFException e)
     {
       return list;
     }
   }
-}
-
