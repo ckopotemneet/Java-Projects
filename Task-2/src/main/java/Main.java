@@ -42,16 +42,16 @@ public class Main
     }
     else if (args[0].equalsIgnoreCase("BIN"))
     {
-    try
-    {
+      try
+      {
         ArrayList<Double> list = Procedure.outputBitFile();
         Procedure.showMassive(list, 10);
         System.out.printf("%nРезультат: %.2f%n", Nations.firstTask(list));
-    }
-    catch (IOException e)
-    {
+      }
+      catch (IOException e)
+      {
         System.out.println("Ошибка чтения бинарного файла: " + e.getMessage());
-    }
+      }
     }      
       
   
@@ -82,7 +82,16 @@ public class Main
      k = sc.nextInt(); 
      Procedure.showMassive(list,k);
      System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list));
-     Procedure.fileExport(list); 
+     Procedure.fileExport(list);
+	     try
+       {
+         Procedure.inputBitFile(list);
+         System.out.println("Бинарный файл успешно создан!");
+       }
+       catch (IOException e)
+       {
+         System.out.println("Ошибка записи: " + e.getMessage());
+       } 
     }
 
     //Обработка аргументов командной строки
@@ -97,6 +106,15 @@ public class Main
       k = Integer.parseInt(args[2]);
       list = Procedure.createarraylist(n,o,sc);
       Procedure.showMassive(list,k);   
-      System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list)); 
+      System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list));
+        try
+        {
+          Procedure.inputBitFile(list);
+          System.out.println("Бинарный файл успешно создан!");
+        }
+        catch (IOException e)
+        {
+          System.out.println("Ошибка записи: " + e.getMessage());
+        } 
     }
 }
