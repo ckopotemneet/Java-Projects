@@ -5,6 +5,19 @@ import math.Nations;
 import java.io.IOException;
 public class Main
 {
+  private static final String HELP =
+                        "[n] [yes|no] [k] \n " +
+                        "Программа умеет работать с элементами командной строки \n" +
+                        "1(n) элеметом указывается кол-во элементов массива\n" +
+                        "2(yes|no) элеметов указывается слово yes/no (без учета регистра)," +
+                        "которое отвечает за заполнение массива случайными значениями\n" +
+                        "3(k) элеметом указывается количесто символов, которое вы хотите увидеть\n" +
+                        "+Extra значения\n" +
+                        "[txt] <k> -> программа начнет считывать файл inputnumbers.txt\n" +
+                        "Можно добавить вторым аргументом <k> - чтобы сразу указать по сколько символов в строке отображать вывод\n" +
+                        "[txt] без <k> -> программа запросит значение\n" +
+                        "[BIN] - Чтенине бинарника";
+                          
   public static void main(String[] args)
   {
     if (args.length == 0)
@@ -40,17 +53,7 @@ public class Main
     
     else if(args[0].equalsIgnoreCase("--help"))
     {
-      System.out.printf("Программа умеет работать с элементами командной строки"+
-                        "1 элеметом указывается кол-во элементов массива"+
-                        "2 элеметов указывается слово yes/no (без учета регистра)"+
-                        "которое отвечает за заполнение массива случайными значениями"+
-                        "3 элеметом указывается количесто символов, которое вы хотите увидеть"+
-                        "+Extra значения"+
-                        "если ввести txt первым аргументом -> программа начнет считывать файл inputnumbers.txt"+
-                        "Можно добавить вторым аргументом после txt - чтобы сразу указать по сколько символов в строке отображать вывод"+
-                        "но если вызвать просто txt -> программа запросит значение отображения"+
-                        "BIN - Чтенине бинарника"
-                         );
+      System.out.printf(HELP);
     }
     else if (args[0].equalsIgnoreCase("BIN"))
     {
@@ -65,11 +68,19 @@ public class Main
         System.out.println("Ошибка чтения бинарного файла: " + e.getMessage());
       }
     }      
-      
-  
+        
     else 
     {
-      argsCom(args);
+      if (args.length < 3 || args.length > 3 || !(!args[0].isEmpty() && (args[1].equalsIgnoreCase("yes") || args[1].equalsIgnoreCase("no") || args[1].equalsIgnoreCase("y")
+      || args[1].equalsIgnoreCase("n")) && args.length <= 3 ))
+      {
+        System.out.println("Некорректный ввод аргументов, используйте --help");
+        return;
+      }
+      else
+      {
+        argsCom(args);
+      }
     }
   }
 
@@ -100,7 +111,7 @@ public class Main
      }
      catch(IOException e)
      {
-       System.out.printlf("Ошибка записи" +e.getMessage());
+       System.out.println("Ошибка записи" +e.getMessage());
      }
 	     try
        {
