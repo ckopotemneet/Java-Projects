@@ -71,5 +71,18 @@ public class Triangle
    double p = perimeter() /2;
    return Math.sqrt(p * (p-a) * (p-b) * (p-c)); 
  }
+        // Сравнение площадей треугольников, метод обрабатывает объект слева от точки вызова и принимает объект типа Triangle
+        // Возвращает true - в случае, если объект(триангл) слева больше триангла переданного в метод 
+ public boolean comparisonS(Triangle other)
+ {
+   return this.areaS() > other.areaS();
+   
+ }
+      //Сравнение периметров 2 треугольников (принцип работы такой же как и с S)
+ public boolean comparisonP(Triangle other)
+ {
+   return this.perimeter() > other.perimeter();
+ }
+
 }
                           
