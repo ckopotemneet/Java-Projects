@@ -86,7 +86,10 @@ public class Main
         System.out.println("Ошибка чтения бинарного файла: " + e.getMessage());
       }
     }      
-      
+
+
+        //Если не подходит не один из выше указанных аргументов, проверяем что пользователь ввёл не ерунду>подсказываем --help, если же всё корректно - идём обрабатывать аргументы
+        // командной строки
     else 
     {
       if (args.length < 3 || args.length > 3 || !(!args[0].isEmpty() && (args[1].equalsIgnoreCase("yes") || args[1].equalsIgnoreCase("no") || args[1].equalsIgnoreCase("y")
