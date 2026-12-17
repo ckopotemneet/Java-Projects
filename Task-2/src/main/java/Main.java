@@ -40,10 +40,12 @@ public class Main
       {
         throw new IllegalArgumentException("Количество элементов в строке должно быть больше нуля");
       }
-      ArrayList<Double> list = Procedure.fileImport(fileName);
-      Procedure.showMassive(list, k);
+    //ArrayList<Double> list = Procedure.fileImport(fileName);
+   // Procedure.showMassive(list, k);
+      double[] array = Procedure.fileImportArray(fileName);
+      Procedure.showMassive(array, k);
       System.out.printf("%nРезультат математической функции = %.2f%n",
-      Nations.firstTask(list));
+      Nations.firstTask(array));
       }
       catch (IOException | IllegalArgumentException e)
       {

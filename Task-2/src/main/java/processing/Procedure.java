@@ -233,5 +233,69 @@ public class Procedure
       }
     }
   }
+            // Обработка файла через классический массив
+            // принимает путь к файлу filename
+            // возвращает массив типа double
+            // сделаны бросики исключений
+  public static double[] fileImportArray(String fileName) throws IOException
+  {
+    if (fileName == null || fileName.isBlank())
+    {
+      throw new IllegalArgumentException("Имя файла не может быть пустым");
+    }
+    File file = new File(fileName);
+    
+    if (!file.exists())
+    {
+        throw new FileNotFoundException("Файл не найден: " + fileName);
+    }
 
+    int count = 0;
+    try (Scanner sc = new Scanner(file))
+    {
+        while (sc.hasNext())
+        {
+            if (!sc.hasNextDouble())
+            {
+                throw new IllegalArgumentException("Нечисловое значение в файле");
+            }
+            sc.nextDouble();
+            count++;
+        }
+    }
+
+    if (count == 0)
+    {
+        throw new IllegalArgumentException("Файл пуст");
+    }
+    double[] array = new double[count];
+    try (Scanner sc = new Scanner(file))
+    {
+        for (int i = 0; i < count; i++)
+        {
+            array[i] = sc.nextDouble();
+        }
+    }
+    return array;
+  }
+
+
+  
+          //Вывод классического массива
+          // принимает массив типа dble - array и колво элементов в строке n
+          // ничего не возвращает
+  public static void showMassive(double[] array, int n)
+  {
+    for (int i = 0; i < array.length; i++)
+    {
+      if (i % n == 0)
+      {
+        System.out.printf("\n%.2f ", array[i]);
+      }
+      else
+      {
+        System.out.printf("%.2f ", array[i]);
+      }
+    }
+  }
 }
