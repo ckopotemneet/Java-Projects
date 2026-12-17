@@ -23,7 +23,7 @@ public class Main
     if (args.length == 0)
     {
       interactive();
-    } //TXT
+    } //TXT обработка классических массивов
     else if (args[0].equalsIgnoreCase("txt"))
     {
     try
@@ -55,24 +55,33 @@ public class Main
 
 
     
-                  //Выводим help на экран
+            //Выводим help на экран
     else if(args[0].equalsIgnoreCase("--help"))
     {
       System.out.printf(HELP);
-    }  // Работа с бинарником
+    }
+
+
+      // обработка BIN ARGS
     else if (args[0].equalsIgnoreCase("BIN"))
     {
       try
       {
-        if (args.length != 2)
+        if (args.length != 3)
         {
-          throw new IllegalArgumentException("Укажите путь к бинарному файлу");
+          throw new IllegalArgumentException("Укажите путь к бинарному файлу и колво элементов вывода");
         }
-        ArrayList<Double> list = Procedure.outputBitFile(args[1]);
-        Procedure.showMassive(list, 10);
+        String fileName = args[1];
+        int k = Integer.parseInt(args[2]);
+		    if (k <= 0)
+        {
+          throw new IllegalArgumentException("Количество элементов должно быть > нуля");
+        }
+        ArrayList<Double> list = Procedure.outputBitFile(fileName);
+        Procedure.showMassive(list, k);
         System.out.printf("%nРезультат: %.2f%n", Nations.firstTask(list));
       }
-      catch (IOException e)
+      catch (IOException | IllegalArgumentException e)
       {
         System.out.println("Ошибка чтения бинарного файла: " + e.getMessage());
       }
@@ -111,7 +120,8 @@ public class Main
       
      System.out.print("Сколько значений в строке вы хотите увидеть? ");
      int k;
-     k = sc.nextInt(); 
+     k = sc.nextInt();
+     sc.nextLine();
      Procedure.showMassive(list,k);
      System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list));
      try
