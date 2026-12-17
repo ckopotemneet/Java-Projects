@@ -53,16 +53,20 @@ public class Main
 
 
     
-    
+                  //Выводим help на экран
     else if(args[0].equalsIgnoreCase("--help"))
     {
       System.out.printf(HELP);
-    }
+    }  // Работа с бинарником
     else if (args[0].equalsIgnoreCase("BIN"))
     {
       try
       {
-        ArrayList<Double> list = Procedure.outputBitFile();
+        if (args.length != 2)
+        {
+          throw new IllegalArgumentException("Укажите путь к бинарному файлу");
+        }
+        ArrayList<Double> list = Procedure.outputBitFile(args[1]);
         Procedure.showMassive(list, 10);
         System.out.printf("%nРезультат: %.2f%n", Nations.firstTask(list));
       }
@@ -71,7 +75,7 @@ public class Main
         System.out.println("Ошибка чтения бинарного файла: " + e.getMessage());
       }
     }      
-        
+      
     else 
     {
       if (args.length < 3 || args.length > 3 || !(!args[0].isEmpty() && (args[1].equalsIgnoreCase("yes") || args[1].equalsIgnoreCase("no") || args[1].equalsIgnoreCase("y")
@@ -110,7 +114,9 @@ public class Main
      System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list));
      try
      {
-       Procedure.fileExport(list);
+       System.out.print("Введите путь для сохранения файла: ");
+       String fileName = sc.nextLine();
+       Procedure.fileExport(list, fileName);
      }
      catch(IOException e)
      {
@@ -118,7 +124,9 @@ public class Main
      }
 	     try
        {
-         Procedure.inputBitFile(list);
+         System.out.print("Введите путь для бинарного файла: ");
+         String binaryName = sc.nextLine();
+         Procedure.inputBitFile(list, binaryName);
          System.out.println("Бинарный файл успешно создан!");
        }
        catch (IOException e)
@@ -142,7 +150,9 @@ public class Main
       System.out.printf("%nРезультат математической функции - %.2f%n",Nations.firstTask(list));
         try
         {
-          Procedure.inputBitFile(list);
+          System.out.print("Введите путь для бинарного файла: ");
+          String binaryName = sc.nextLine();
+          Procedure.inputBitFile(list, binaryName);
           System.out.println("Бинарный файл успешно создан!");
         }
         catch (IOException e)
