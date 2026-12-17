@@ -10,11 +10,8 @@ public class Procedure
 {
 
 
-  
   /* Создание динамического массива
-     Принимает n кол-во элементов массива | i ожидает yes/y/k | получает сканер
-  
-     
+     Принимает n кол-во элементов массива | i ожидает yes/y/k | получает сканер     
      Возвращает ArrayList заполненный случайными эллементами / пользователь вводит интерактивно
   */ 
   public static ArrayList<Double> createarraylist(int n, String i, Scanner sc )
@@ -42,16 +39,22 @@ public class Procedure
   
           /*Mетод заполняет ArrayList случайными числами
             Получает на вход AL - list | n - кол-во элементов | Получает сканер
-
+            Так же метод в ходе своего выполнения спрашивает, нужно ли задать диапазон или нет
             вовзращает AL заполненный случайными числами 
           */
   public static ArrayList<Double> randlist(ArrayList<Double> list,int n,Scanner sc)
   {
+    System.out.println("Задать диапазон? (yes/no):");
+    String answer = sc.next();
+    double min = 0;
+    double max = 100;
+    if (answer.equalsIgnoreCase("yes"))
+    {
     System.out.println("нижняя граница диапзона:");
-    Double min = sc.nextDouble();
-
+    min = sc.nextDouble();
     System.out.println("верхняя граница диапазона:");
-    Double max = sc.nextDouble();
+    max = sc.nextDouble();
+    }
     if (min >= max)
     {
       throw new IllegalArgumentException("Нижняя граница >= верхней границы");
@@ -63,6 +66,9 @@ public class Procedure
     }
   return list; 
   }
+
+
+  
         // Метод, где пользователь сам вводит значения
         // Получает AL | n - кол-во элементов AL | Получает сканер
         // Возвращает заполненный пользователем AL 
@@ -243,13 +249,11 @@ public class Procedure
     {
       throw new IllegalArgumentException("Имя файла не может быть пустым");
     }
-    File file = new File(fileName);
-    
+    File file = new File(fileName);  
     if (!file.exists())
     {
-        throw new FileNotFoundException("Файл не найден: " + fileName);
+      throw new FileNotFoundException("Файл не найден: " + fileName);
     }
-
     int count = 0;
     try (Scanner sc = new Scanner(file))
     {
@@ -257,23 +261,22 @@ public class Procedure
         {
             if (!sc.hasNextDouble())
             {
-                throw new IllegalArgumentException("Нечисловое значение в файле");
+              throw new IllegalArgumentException("Нечисловое значение в файле");
             }
             sc.nextDouble();
             count++;
         }
     }
-
     if (count == 0)
     {
-        throw new IllegalArgumentException("Файл пуст");
+      throw new IllegalArgumentException("Файл пуст");
     }
     double[] array = new double[count];
     try (Scanner sc = new Scanner(file))
     {
         for (int i = 0; i < count; i++)
         {
-            array[i] = sc.nextDouble();
+          array[i] = sc.nextDouble();
         }
     }
     return array;
