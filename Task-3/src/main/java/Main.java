@@ -103,10 +103,6 @@ public class Main
       System.out.println("Сторона C: " + loaded.get(i).getC());
       System.out.println("Периметр: " + loaded.get(i).perimeter());
       System.out.println("Площадь: " + loaded.get(i).areaS());
-    }
-
-
-    
-        
+    }      
   }
 }
