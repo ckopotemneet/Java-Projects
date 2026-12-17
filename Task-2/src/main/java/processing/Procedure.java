@@ -100,14 +100,22 @@ public class Procedure
   // Запись в файл
   // Получает AL (list)
   // Ничего не возвращает, записывает AL в указанный фйл
-  public static void fileExport(ArrayList<Double> list) throws IOException
+ // public static void fileExport(ArrayList<Double> list) throws IOException
+ // {
+  //  System.out.print("Введите путь для сохранения файла(например -processingFiles/outputnumbers.txt) :" );
+   // Scanner in = new Scanner(System.in);
+   // String fileName = in.nextLine();
+  //  FileWriter file = new FileWriter(fileName);
+  //  file.write(list.toString());
+  //  file.close();
+ // }
+// Запись ArrayList в текстовый файл по указанному пути
+  public static void fileExport(ArrayList<Double> list, String fileName) throws IOException
   {
-    System.out.print("Введите путь для сохранения файла(например -processingFiles/outputnumbers.txt) :" );
-    Scanner in = new Scanner(System.in);
-    String fileName = in.nextLine();
-    FileWriter file = new FileWriter(fileName);
-    file.write(list.toString());
-    file.close();
+    try (FileWriter file = new FileWriter(fileName))
+    {
+        file.write(list.toString());
+    }
   }
 
   
@@ -149,23 +157,34 @@ public class Procedure
     //Метод считывает значения из бинарного файла
     // Ничего не получает, в ходе выполнения метода - запрашивает расположение файла, затем считывает bin Double
     // Возвращает AL list 
-  public static ArrayList<Double> outputBitFile() throws IOException
+//  public static ArrayList<Double> outputBitFile() throws IOException
+//  {
+//    ArrayList<Double> list = new ArrayList<>();
+//    
+//    System.out.print("Введите путь к файлу(например -processingFiles/outputbinary.bin) :" );
+//    Scanner ins = new Scanner(System.in);
+//    String fileName = ins.nextLine();
+//    try (DataInputStream in = new DataInputStream(new FileInputStream(fileName)))
+//    {
+//      while (true)
+//      {
+//        list.add(in.readDouble());
+//      }
+//    }
+//    catch (EOFException e)
+//    {
+//      return list;
+//    }
+//  }
+//}
+// Запись ArrayList в бинарный файл по указанному пути
+  public static void inputBitFile(ArrayList<Double> list, String fileName) throws IOException
   {
-    ArrayList<Double> list = new ArrayList<>();
-    
-    System.out.print("Введите путь к файлу(например -processingFiles/outputbinary.bin) :" );
-    Scanner ins = new Scanner(System.in);
-    String fileName = ins.nextLine();
-    try (DataInputStream in = new DataInputStream(new FileInputStream(fileName)))
+    try (DataOutputStream out = new DataOutputStream(new FileOutputStream(fileName)))
     {
-      while (true)
+      for (int i = 0; i < list.size(); i++)
       {
-        list.add(in.readDouble());
+        out.writeDouble(list.get(i));
       }
     }
-    catch (EOFException e)
-    {
-      return list;
-    }
   }
-}

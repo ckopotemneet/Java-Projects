@@ -23,32 +23,35 @@ public class Main
     if (args.length == 0)
     {
       interactive();
-    }
-    else if(args[0].equals("txt"))
+    } //TXT
+    else if (args[0].equalsIgnoreCase("txt"))
     {
-      try
+    try
+    {
+      if (args.length < 2 || args.length > 3)
       {
-        if (args.length >= 2 && !args[1].isEmpty())
-        {
-          Procedure.showMassive(Procedure.fileImport(), Integer.parseInt(args[1]));
-          System.out.printf("\nРезультат математической функции = %.2f",
-          Nations.firstTask(Procedure.fileImport()));
-        }
-        else
-        {
-          System.out.print("Сколько значений в строке вы хотите увидеть?");
-          Scanner sc = new Scanner(System.in);
-          int k = sc.nextInt();
-
-          Procedure.showMassive(Procedure.fileImport(), k);
-          System.out.printf("%n", Nations.firstTask(Procedure.fileImport()));
-        }
+        throw new IllegalArgumentException("Укажите путь к файлу и количество элементов в строке");
       }
-      catch (IOException e)
+        // args[1] — путь к входному файлу
+        // args[2] — количество элементов в строке
+      String fileName = args[1];
+      int k = args.length == 3 ? Integer.parseInt(args[2]) : 5;
+      if (k <= 0)
       {
-        System.out.println("Ошибка чтения: " + e.getMessage());
+        throw new IllegalArgumentException("Количество элементов в строке должно быть больше нуля");
+      }
+      ArrayList<Double> list = Procedure.fileImport(fileName);
+      Procedure.showMassive(list, k);
+      System.out.printf("%nРезультат математической функции = %.2f%n",
+      Nations.firstTask(list));
+      }
+      catch (IOException | IllegalArgumentException e)
+      {
+        System.out.println("Ошибка: " + e.getMessage());
       }
     }
+
+
     
     
     else if(args[0].equalsIgnoreCase("--help"))
