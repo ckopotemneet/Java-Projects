@@ -11,13 +11,10 @@ public class Triangle
       //Проверяет возможность существования треугольника
   public Triangle(double a,double b, double c)
   {
-    setA(a);
-    setB(b);
-    setC(c);
-    if (a + b <= c || a + c <= b || b + c <= a)
-    {
-      throw new IllegalArgumentException("Такой треугольник не может существовать");
-    }
+    checkTriangle(a, b, c);
+    this.a = a;
+    this.b =b;
+    this.c=c;    
   }
 
 
@@ -60,6 +57,16 @@ public class Triangle
    this.c = c;                                                                    //
  }                                                                              //
 
+
+   //Проверка на существование триангла
+private void checkTriangle(double a, double b, double c)
+{
+  if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a)
+  {
+    throw new IllegalArgumentException("Некорректные стороны треугольника");
+  }
+}
+                
 
 //ПЕРИМЕТР
 // Возвращает сумму трёх сторон
