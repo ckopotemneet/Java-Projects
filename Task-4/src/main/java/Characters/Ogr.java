@@ -1,7 +1,17 @@
+package Characters;
 public class Ogr extends Hero
 {
-  public class Ogr(String name, int age, int lvl)
+  public Ogr(String name, int age, int lvl)  
   {
-    super(name,age,lvl,10,10,30)
+    super(name,age,lvl);
+    setStrength(getStrength()+ 15);
+  }
+
+  @Override
+  public void showInfo()
+  {
+    System.out.println("Расса Огр");
+    System.out.println("Бонусные хар-ки: 15ed.Силы");
+    super.showInfo();
   }
 }

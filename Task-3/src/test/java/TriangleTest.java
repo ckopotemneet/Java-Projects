@@ -26,6 +26,10 @@ public class TriangleTest
     {
       Triangle triangle = new Triangle(3, 4, 5);
       assertEquals(6, triangle.areaS());
+      Triangle triangle1 = new Triangle(5,12,13);
+      assertEquals(30, triangle1.areaS());
+      Triangle triangle2 = new Triangle(7,24,25);
+      assertEquals(84, triangle2.areaS());
     }
 
     @Test
@@ -35,6 +39,10 @@ public class TriangleTest
       Triangle first = new Triangle(3, 4, 5);
       Triangle second = new Triangle(5, 6, 7);
       assertTrue(second.comparisonS(first));
+
+      Triangle a = new Triangle(5,12,13);
+      Triangle b = new Triangle(7,24,25);
+      assertFalse(a.comparisonS(b));
     }
 
 }

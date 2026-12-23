@@ -138,7 +138,8 @@ public class Procedure
       //Чтение текстового файла по указанному пути
       // Принимает путь файла fileName
       // Возвращает AL - заполненный значениям из файла
-      // + выбрасывает сключения 
+      // + выбрасывает сключения
+      // выбрасывает исключение в случае нечислового значения + файл пуст 
   public static ArrayList<Double> fileImport(String fileName) throws IOException
   {
   ArrayList<Double> list = new ArrayList<>();
@@ -189,6 +190,7 @@ public class Procedure
           //Считываение данных из бинарника
           // Принимает путь файла fileName, затем проверят, выбрасывая исключения
           // возвращается AL - с значениями типа double
+          // Исклчения - файл пуст . файл не найден
    public static ArrayList<Double> outputBitFile(String fileName) throws IOException
   {
     if (fileName == null || fileName.isBlank())
