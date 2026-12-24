@@ -19,9 +19,25 @@ public class Procedure
     ArrayList<Double> list = new ArrayList<>();
     if (i.equalsIgnoreCase("yes") || i.equalsIgnoreCase("y") || i.equalsIgnoreCase("k"))
     {
+      double min = 0;
+      double max = 100;
+      System.out.println("Задать диапазон? (yes/no):");
+      String answer = sc.next();
+
+      if (answer.equalsIgnoreCase("yes"))
+      {
+        System.out.println("Нижняя граница диапазона:");
+        min = sc.nextDouble();
+
+        System.out.println("Верхняя граница диапазона:");
+        max = sc.nextDouble();
+      }
+
+      
       try
       {
-        list = randlist(list, n, sc);
+        list = randlist(list, n, min,max);
+        
       }
       catch(IllegalArgumentException e)
       {
@@ -38,23 +54,11 @@ public class Procedure
 
   
           /*Mетод заполняет ArrayList случайными числами
-            Получает на вход AL - list | n - кол-во элементов | Получает сканер
-            Так же метод в ходе своего выполнения спрашивает, нужно ли задать диапазон или нет
+            Получает на вход AL - list | n - кол-во элементов | Получает сканер | Получает верх(max) и ниж (min) границу диапазона случайных чисел
             вовзращает AL заполненный случайными числами 
           */
-  public static ArrayList<Double> randlist(ArrayList<Double> list,int n,Scanner sc)
+  public static ArrayList<Double> randlist(ArrayList<Double> list,int n,double min, double max)
   {
-    System.out.println("Задать диапазон? (yes/no):");
-    String answer = sc.next();
-    double min = 0;
-    double max = 100;
-    if (answer.equalsIgnoreCase("yes"))
-    {
-    System.out.println("нижняя граница диапзона:");
-    min = sc.nextDouble();
-    System.out.println("верхняя граница диапазона:");
-    max = sc.nextDouble();
-    }
     if (min >= max)
     {
       throw new IllegalArgumentException("Нижняя граница >= верхней границы");
