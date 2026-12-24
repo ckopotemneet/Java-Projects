@@ -73,7 +73,7 @@ public class Hero
     this.intelligence = intelligence;
   }
 
-  public void setagility(int agility)
+  public void setAgility(int agility)
   {
     this.agility=agility;
   }

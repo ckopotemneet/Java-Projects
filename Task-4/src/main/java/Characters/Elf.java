@@ -3,7 +3,8 @@ public class Elf extends Hero
 {
   public Elf(String ras,int age, int lvl)
   {
-    super(ras,age,lvl,15,20,10);
+    super(ras,age,lvl);
+    setAgility(getAgility()+15);
   }
 
 
@@ -12,8 +13,8 @@ public class Elf extends Hero
   {
     super.showInfo();
     System.out.println("Расса Эльф");
-    System.out.println("Бонусная ловкость: 10ед. | Бонусный интеллект : 5 ед.");
-    System.out.println("Интеллект - "getInteligence());
+    System.out.println("Бонусная ловкость: 15 ед.");
+    System.out.println("Интеллект - " + getInteligence());
     System.out.println("Ловкость: " + getAgility());
   } 
 }
