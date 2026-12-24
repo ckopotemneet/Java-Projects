@@ -19,7 +19,8 @@ public class Elf extends Hero
         //1 скилл Ельфа, даёт +5 ловкости
   public void elfSkillOne()
   {
-    System.out.println("Туманный шаг");
+    System.out.println("*Туманный шаг*");
+    System.out.println("Ловкость увеличена на 5 ед");
     setAgility(getAgility() + 5);
   } 
 }
