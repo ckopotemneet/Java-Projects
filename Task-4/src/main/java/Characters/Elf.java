@@ -7,14 +7,19 @@ public class Elf extends Hero
     setAgility(getAgility()+15);
   }
 
-
+                //Переназначение метода
   @Override
   public void showInfo()
   {
     super.showInfo();
     System.out.println("Расса Эльф");
     System.out.println("Бонусная ловкость: 15 ед.");
-    System.out.println("Интеллект - " + getInteligence());
-    System.out.println("Ловкость: " + getAgility());
+  }
+
+        //1 скилл Ельфа, даёт +5 ловкости
+  public void elfSkillOne()
+  {
+    System.out.println("Туманный шаг");
+    setAgility(getAgility() + 5);
   } 
 }

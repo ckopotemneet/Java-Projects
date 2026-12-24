@@ -7,6 +7,7 @@ public class Hero
   private int intelligence;
   private int agility;
   private int strength;
+  private int hp;
 
   public Hero(String name, int age, int lvl)
   {
@@ -16,6 +17,7 @@ public class Hero
     this.intelligence=10;
     this.agility= 10;
     this.strength=10;
+    this.hp = 100 + lvl * 10 + (age / 10) * 5; // Базовое здоровье 100 + каждый уровень персонаж получает +10 здоровья + каждые 10 лет возраста получает +5 здоровья
   }
 
   public String getName()
@@ -90,5 +92,23 @@ public class Hero
     System.out.println("lvl -"+lvl);
     System.out.println("Возраст -"+ age);
     System.out.println("Сила - " + strength + " Ловскость - " + agility + " Интеллект - " + intelligence);
-  }  
+    System.out.println("Hp -" + hp);
+  }
+
+
+
+  public void attack(Hero enemy)
+  {
+    int damage = 1 + getStrength() / 10 + getAgility() / 10 + getIntelligence() / 10;
+    enemy.hp -= damage;
+    if (enemy.hp < 0)
+    {
+      enemy.hp = 0;
+    }
+
+    System.out.println(getName() + " атаковал " + enemy.getName());
+    System.out.println("Осталось здоровья: " + enemy.hp);
+    }
+                
+   
 }

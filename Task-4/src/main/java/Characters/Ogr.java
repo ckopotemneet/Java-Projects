@@ -14,4 +14,11 @@ public class Ogr extends Hero
     System.out.println("Бонусные хар-ки: 15ed.Силы");
     super.showInfo();
   }
+
+
+  public void ogrSkillOne()
+  {
+    System.out.println("*Обрыв повреждений*");
+    setStrength(getStrength()+5);
+  }
 }

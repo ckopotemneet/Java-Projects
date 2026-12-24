@@ -4,6 +4,20 @@ public class Human extends Hero
   public Human(String ras, int age, int lvl)
   {
     super(ras,age,lvl);
-    setStrange(getIntelligence() + 10);
+    setIntelligence(getIntelligence() + 10);
+  }
+
+  @Override
+  public void showInfo()
+  {
+    System.out.println("Расса - человек");
+    System.out.println("Бонусные хар-ки - 10 интеллекта");
+    super.showInfo();
+  }
+
+  public void humanSkillOne()
+  {
+    System.out.println("*Убежище*");
+    setIntelligence(getIntelligence() + 5);
   }
 }
