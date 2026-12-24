@@ -7,6 +7,10 @@ public class Ogr extends Hero
     setStrength(getStrength()+ 15);
   }
 
+
+
+
+   //Переопределяет метод родительского класса и выводит информацию о расе и бонусе
   @Override
   public void showInfo()
   {
@@ -15,7 +19,7 @@ public class Ogr extends Hero
     super.showInfo();
   }
 
-
+      // Первый скилл огра + 5 к силе
   public void ogrSkillOne()
   {
     System.out.println("*Обрыв повреждений*");

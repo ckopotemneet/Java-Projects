@@ -7,6 +7,8 @@ public class Human extends Hero
     setIntelligence(getIntelligence() + 10);
   }
 
+
+    //Переопределяет метод родительского класса и выводит информацию о расе и бонусе
   @Override
   public void showInfo()
   {
@@ -15,6 +17,9 @@ public class Human extends Hero
     super.showInfo();
   }
 
+
+
+    //1 Скилл + 5 инты
   public void humanSkillOne()
   {
     System.out.println("*Убежище*");

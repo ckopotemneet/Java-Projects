@@ -1,25 +1,33 @@
 package Characters;
 public class Hero
 {
-  private String name;
-  private int age;
-  private int lvl;
-  private int intelligence;
-  private int agility;
-  private int strength;
-  private int hp;
+  private String name; // Имя персонажа
+  private int age; // Возраст персонажа
+  private int lvl;  //Лвл
+  private int intelligence; // Интеллект
+  private int agility;  // Ловкость
+  private int strength;  // Сила
+  private int hp;  // хп
 
+
+      // Конструктор создаёт персонажа с заданным именем, возрастом и уровнем
   public Hero(String name, int age, int lvl)
   {
-    this.name = name;
-    this.age = age;
+    this.name = name; 
+    this.age = age;  
     this.lvl = lvl;
-    this.intelligence=10;
-    this.agility= 10;
+
+    // Начальные характеристики любого персонажа
+    this.intelligence=10; 
+    this.agility= 10; 
     this.strength=10;
     this.hp = 100 + lvl * 10 + (age / 10) * 5; // Базовое здоровье 100 + каждый уровень персонаж получает +10 здоровья + каждые 10 лет возраста получает +5 здоровья
   }
 
+
+
+
+    // Геттеры
   public String getName()
   {
     return name;
@@ -54,7 +62,7 @@ public class Hero
 
 
 
-
+        //Сетеры
   public void setName(String name)
   {
     this.name = name;
@@ -85,6 +93,9 @@ public class Hero
     this.strength=strength;
   }
 
+
+
+        //Метод для вывода полной информации персонажа
   public void showInfo()
   {
 
@@ -96,14 +107,18 @@ public class Hero
   }
 
 
-
+          // Метод атаки другого персонажа
+          //
+          // Получает enemy типа Hero
   public void attack(Hero enemy)
   {
-    int damage = 1 + getStrength() / 10 + getAgility() / 10 + getIntelligence() / 10;
-    enemy.hp -= damage;
-    if (enemy.hp < 0)
+    // Расчёт урона на основе характеристик атакующего
+    int damage = 1 + getStrength() / 10 + getAgility() / 10 + getIntelligence() / 10; // Базовый урон 1 + все характеристики/10
+    enemy.hp -= damage;  // Уменьшение хп
+    if (enemy.hp <= 0)
     {
       enemy.hp = 0;
+      System.out.println(enemy.getName() + "Погиб");
     }
 
     System.out.println(getName() + " атаковал " + enemy.getName());
