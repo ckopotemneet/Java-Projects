@@ -49,12 +49,29 @@ public class Main
 
 
 
-    Hero persona4 = new Elf("Lampshade", 20, 3);
+    Hero persona4 = new Elf("Telemazer", 20, 3);
     if (persona4 instanceof Elf) // Проверяем действительно ли объект является эльфом
     {
-      Elf elf = (Elf) persona4; // Приводим ссылку Hero к типу Elf
-      elf.elfSkillOne();
-      System.out.println(elf.getAgility());
-    }  
+      Elf elf2 = (Elf) persona4; // Приводим ссылку Hero к типу Elf
+      elf2.elfSkillOne();
+      System.out.println(elf2.getAgility());
+    }
+
+
+
+
+    
+    // Создаём массив объектов разных дочерних классов
+     System.out.println("Динамический полиморфизм");
+     Hero[] heroes = {
+                     new Elf("MachoMan", 100, 10),
+                     new Human("YolonaOss", 40, 10),
+                     new Ogr("Mavour", 50, 10)
+                     };
+     for (int i = 0; i < heroes.length; i++)
+     {
+       heroes[i].showInfo();
+       System.out.println();
+     }  
   }
 }
