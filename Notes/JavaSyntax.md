@@ -54,8 +54,8 @@ System.out.println(text.contains("Java"));     // true
 Пример:
 
 ```java
-String name = "Yuriy";
-int age = 23;
+String name = "MinatoNamikaze";
+int age = 15;
 double score = 95.678;
 
 System.out.printf("Имя: %s, возраст: %d%n", name, age);
@@ -68,7 +68,7 @@ System.out.println(result);
 Результат:
 
 ```text
-Имя: Yuriy, возраст: 23
+Имя: MinatoNamikaz, возраст: 15
 Результат: 95.68
 ```
 
@@ -210,37 +210,6 @@ switch (number) {
 - `case` - отдельный вариант
 - `break` - завершает выполнение текущего блока switch
 - `default` - выполняется, если ни один вариант не подошёл
-
-Современный вариант switch (Java 14+):
-
-```java
-int number = 2;
-
-String result = switch (number) {
-    case 1 -> "Один";
-    case 2 -> "Два";
-    case 3 -> "Три";
-    default -> "Неизвестно";
-};
-
-System.out.println(result);
-```
-
-В новом синтаксисе `->` не требует использования `break`
-
-`switch` поддерживает, в частности, типы `int`, `char`, `String` и перечисления `enum`
-
-Пример с enum:
-
-```java
-Race race = Race.ELF;
-
-switch (race) {
-    case HUMAN -> System.out.println("Человек");
-    case ELF -> System.out.println("Эльф");
-    case OGR -> System.out.println("Огр");
-}
-```
 
 ## 6. ArrayList
 
