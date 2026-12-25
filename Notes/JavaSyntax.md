@@ -36,14 +36,6 @@ System.out.println(text.toUpperCase());        // HELLO JAVA
 System.out.println(text.contains("Java"));     // true
 ```
 
-**StringBuilder** - класс для работы с изменяемыми строками. Удобен, когда необходимо многократно изменять текст
-
-```java
-StringBuilder builder = new StringBuilder("Hello");
-builder.append(" Java");
-
-System.out.println(builder);
-```
 
 ## 2. Format
 
