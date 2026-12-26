@@ -73,7 +73,7 @@ public class Procedure
 
 
   
-        // Метод, где пользователь сам вводит значения
+        // Метод, где пользователь сам вводит значения элементов  массива list
         // Получает AL | n - кол-во элементов AL | Получает сканер
         // Возвращает заполненный пользователем AL 
   public static ArrayList<Double> setlist(ArrayList<Double> list, int n, Scanner sc)

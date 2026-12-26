@@ -9,14 +9,22 @@ public class Main
   {
     // Создание объекта 
     Triangle tripple = new Triangle(3,4,5);
-    // Берем A
+
+    
+     // Берем A
     System.out.println("A ="+tripple.getA());
+
+    
     // В перменную temka - записываем периметр
     double temka = tripple.perimeter();
     System.out.println("Пермиетр ="+temka);
+
+    
     // В переменную temka - записываем площадь
     temka = tripple.areaS();
     System.out.println("Площадь ="+temka);
+
+    
     // Создаем ещё один треугольник
     Triangle telemazer = new Triangle(4,2,5);
     // Сравниваем треугольники
@@ -28,6 +36,9 @@ public class Main
     {
       System.out.println("Первый триангл < Второго триангла");
     }
+
+
+    
     // Создание массива объектов
     Triangle[] Triangles = new Triangle[3];
     Triangles[0] = new Triangle(19,23,17);

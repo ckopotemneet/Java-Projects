@@ -22,11 +22,15 @@ public class Main
 
 
 
-    
+      //Теперь попробуем вызвать метод humanSkillOne - из Human.java <- он является дочерним классом Hero.java
+      // 1.Hero persona3 = new Human(...);
+      // 2.persona3.humanSkillOne(); 
+      //Через ссылку Hero вызвать humanSkillOne нельзя, так как этого метода нет в родительском классе, поэтому, мы вынуждены создавать
+      // Human, а не Hero, чтобы пользоваться его умениями, чтобы это исправить нужно привести ссылку (см.ниже)
     // Человек Барбариска
     Human persona3 = new Human("Barbariska", 40, 10);
     persona3.showInfo();
-    persona3.humanSkillOne(); //Через ссылку Hero вызвать humanSkillOne нельзя, так как этого метода нет в родительском классе
+    persona3.humanSkillOne();
     System.out.println("\n\n");
 
 

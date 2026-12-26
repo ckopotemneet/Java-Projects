@@ -40,24 +40,23 @@ public class Triangle
 
 
 
-//сетеры зменяют значения сторон + Проверяют,чтобы длина стороны была больше нуля
-// Выбрасывает исключения, если стороны <= 0
+//сетеры зменяют значения сторон + проверяют корректность треугольника через метод checkTriangle
+// При недопустимых значениях выбрасывается исключение (см ниже)
  public void setA(double a)  // Сетер a                                                    
- {                                                                                 
-   if (a <= 0) throw new IllegalArgumentException("Сторона не может быть <= 0");     
+ {
+   checkTriangle(a, b, c);
    this.a =a;                                                                         
  }                                                                                      
 
  public void setB(double b)   // Сетер b                                                          
  {
-   
-   if (b <= 0) throw new IllegalArgumentException("Сторона не может быть <= 0");
+   checkTriangle(a, b, c);
    this.b =b;
  }                                                                                       
 
  public void setC(double c) //Сетер c
- {                                                                                  
-   if (c <= 0) throw new IllegalArgumentException("Сторона не может быть <= 0");    
+ {
+   checkTriangle(a, b, c);                                                                                 
    this.c = c;                                                                    
  }                                                                             
 

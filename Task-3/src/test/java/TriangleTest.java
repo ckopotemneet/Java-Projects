@@ -1,6 +1,9 @@
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
+
+
+
 public class TriangleTest
 {
 
@@ -12,13 +15,22 @@ public class TriangleTest
       assertEquals(3, triangle.getA());
     }
 
+
+
     @Test
     @DisplayName("Проверка периметра")
     public void testPerimeter()
     {
       Triangle triangle = new Triangle(3, 4, 5);
       assertEquals(12, triangle.perimeter());
+
+      Triangle c = new Triangle(6, 8, 10);
+      Triangle d = new Triangle(3, 4, 5);
+      assertTrue(c.comparisonP(d));
+      assertFalse(d.comparisonP(c));
     }
+
+
     
     @Test
     @DisplayName("Проверка Плоазди")
@@ -32,6 +44,8 @@ public class TriangleTest
       assertEquals(84, triangle2.areaS());
     }
 
+
+
     @Test
     @DisplayName("Проверка сравнивания")
     public void testComparisonS()  
@@ -43,7 +57,15 @@ public class TriangleTest
       Triangle a = new Triangle(5,12,13);
       Triangle b = new Triangle(7,24,25);
       assertFalse(a.comparisonS(b));
+
+      Triangle c = new Triangle(6, 8, 10);
+      Triangle d = new Triangle(3,4 , 5);
+
+      assertTrue(c.comparisonS(d));
+      assertFalse(d.comparisonS(c));
     }
+
+
 
 
 
@@ -79,11 +101,11 @@ public class TriangleTest
 
 
     @Test
-    @DisplayName("Проверка создания треугольников")
+    @DisplayName("проверка создания треугольников")
     public void testCreate()
     {
-      assertDoesNotThrow(() -> new Triangle(3, 4, 5));
-      assertDoesNotThrow(() -> new Triangle(5, 12, 13));
+      assertDoesNotThrow(   () -> new Triangle(3, 4, 5)   ); // Лямбда-функция - короткая запись действия, которое нужно выполнить без создания отдельного метода
+      assertDoesNotThrow(() -> new Triangle(5, 12, 13));     // () - ничего не получаем на вход, ->  выполнить 
       assertDoesNotThrow(() -> new Triangle(7, 24, 25));
     }
 
