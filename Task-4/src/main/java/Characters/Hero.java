@@ -1,4 +1,7 @@
 package Characters;
+
+
+// Описание игрового героя
 public class Hero
 {
   private String name; // Имя персонажа
@@ -62,7 +65,7 @@ public class Hero
 
 
 
-        //Сетеры
+        //Сетеры нужны для безопасного изменения данных определённых данных. Контроль над тем, какие значения можно записывать в поле
   public void setName(String name)
   {
     this.name = name;
